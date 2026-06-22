@@ -1,24 +1,59 @@
-# MoneyCalculator
+# **MoneyCalculator**
+## Calculadora de conversión de divisas con tipos de cambio en tiempo real
 
-## Descripción
+![Java](https://img.shields.io/badge/Java-17-orange?logo=java&logoColor=white)
+![Swing](https://img.shields.io/badge/Swing-Desktop%20UI-blue)
+![Maven](https://img.shields.io/badge/Maven-Build%20Tool-red?logo=apachemaven&logoColor=white)
+![Arquitectura](https://img.shields.io/badge/Arquitectura-Clean%20MVC-purple)
+![Status](https://img.shields.io/badge/Status-Completado-success)
 
-**MoneyCalculator** es una aplicación de escritorio desarrollada en Java que permite al usuario **convertir una cantidad de dinero entre distintas divisas**. Las
-divisas disponibles y los tipos de cambio se cargan dinámicamente desde un WebService, garantizando datos actualizados y una clara separación entre lógica de negocio e
-infraestructura.
+---
 
-El proyecto está diseñado con un fuerte enfoque en Clean Code, aplicando patrones como **Command** y **MVC**, y separando completamente la interfaz gráfica del dominio
-y de las fuentes de datos.
+## ¿En qué consiste?
+
+**MoneyCalculator** es una aplicación de escritorio desarrollada en **Java** que permite al usuario **convertir una cantidad de dinero entre distintas divisas**. Las divisas disponibles y los tipos de cambio se cargan dinámicamente desde un **WebService**, garantizando datos actualizados y una clara separación entre lógica de negocio e infraestructura.
+
+El proyecto está diseñado con un fuerte enfoque en **Clean Code**, aplicando patrones como **Command** y **MVC**, y separando completamente la interfaz gráfica del dominio y de las fuentes de datos.
+
+### Características Principales
+
+* **Arquitectura limpia:** Separación total entre UI, dominio y fuentes de datos.
+* **Datos en tiempo real:** Los tipos de cambio se obtienen dinámicamente desde un WebService.
+* **Extensible:** Sustitución sencilla de la UI, el origen de los datos o los servicios externos sin tocar el dominio.
+* **Testeable:** Implementaciones `mock` incluidas para pruebas y desarrollo sin dependencia de servicios externos.
+* **Interfaz intuitiva:** UI desarrollada con Swing, clara y funcional.
+
+---
+
+## Stack Tecnológico
+
+El proyecto ha sido desarrollado en **Java** utilizando las siguientes tecnologías:
+
+* **Java + Swing:** Lógica de negocio e interfaz gráfica de escritorio.
+* **Maven:** Gestión de dependencias y construcción del proyecto.
+* **WebService:** Fuente de datos externa para divisas y tipos de cambio actualizados.
+* **Command Pattern:** Desacoplamiento entre la UI y la lógica de conversión.
+* **MVC:** Organización clara de responsabilidades entre modelo, vista y controlador.
 
 ---
 
 ## Arquitectura
 
-La aplicación se organiza en capas bien definidas:
+La aplicación se organiza en dos capas bien definidas:
 
-* **application** → Implementaciones concretas (Swing, web service, mocks)
-* **architecture** → Núcleo del sistema, independiente de frameworks
+| Capa | Descripción |
+| :--- | :--- |
+| **application** | Implementaciones concretas: UI Swing, WebService y Mocks |
+| **architecture** | Núcleo del sistema, completamente independiente de frameworks |
 
-Esta estructura permite sustituir fácilmente la UI, el origen de los datos o los servicios externos sin afectar al dominio.
+### Principios, técnicas y patrones aplicados
+
+| Patrón / Principio | Uso en el proyecto |
+| :--- | :--- |
+| **Clean Code** | Nomenclatura, cohesión y legibilidad en todo el código |
+| **Command Pattern** | Desacopla el botón "Calcular" de la lógica de conversión |
+| **MVC** | Separa modelo, interfaz y control de flujo |
+| **SRP** | Cada clase tiene una única responsabilidad bien definida |
 
 ---
 
@@ -60,117 +95,39 @@ software.ulpgc.moneycalculator
 
 ---
 
-## Interfaz de Usuario
+## Instalación y Uso
 
-La interfaz gráfica está implementada con **Swing** y ofrece una experiencia sencilla e intuitiva:
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com/ivanperezdiaz829/moneycalculator
+   cd moneycalculator
+   ```
 
-* Campo para introducir la **cantidad**
-* Selector de **moneda de origen**
-* Selector de **moneda de destino**
-* Campo de **resultado** (solo lectura)
-* Botón **Calcular**
+2. **Compilar con Maven:**
+   ```bash
+   mvn clean install
+   ```
 
-La ventana principal está implementada en la clase `Desktop`, que actúa como contenedor y punto de conexión entre la UI y los comandos de la aplicación.
+3. **Ejecutar en modo prueba (Mock):**
+   ```bash
+   # Ejecutar la clase application.mock.Main
+   # Se utilizarán datos simulados, sin necesidad de conexión
+   ```
 
----
-
-## Capa `architecture`
-
-### control
-
-Implementa el **Command Pattern** para desacoplar la UI de la lógica de conversión:
-
-* `Command` → Interfaz funcional genérica
-* `ExchangeCommand` → Ejecuta la conversión de divisas
-
----
-
-### model
-
-Define el dominio del problema:
-
-* `Money` → Representa una cantidad monetaria y su divisa
-* `Currency` → Representa una divisa
-* `ExchangeRate` → Representa un tipo de cambio entre dos divisas
-
-Estas clases no dependen de Swing ni de servicios externos.
+4. **Ejecutar en modo producción (WebService):**
+   ```bash
+   # Ejecutar la clase application.sabina.Main
+   # La aplicación cargará divisas y tipos de cambio desde el servicio web
+   ```
 
 ---
 
-### io
+## Autoría
 
-Abstrae las fuentes de datos externas:
+Este proyecto ha sido desarrollado como parte de una práctica de Ingeniería del Software 2 con arquitectura limpia por:
 
-* `CurrencyLoader` → Carga el conjunto de divisas disponibles
-* `ExchangeRateLoader` → Obtiene los tipos de cambio
-
-Esto permite cambiar fácilmente entre un **web service real** y **implementaciones mock**.
+* **Iván Pérez Díaz** -  [GitHub](https://github.com/ivanperezdiaz829)
 
 ---
 
-### ui
-
-Define los contratos entre la interfaz gráfica y el dominio:
-
-* `MoneyDialog` → Proporciona el dinero de entrada
-* `CurrencyDialog` → Proporciona la divisa de destino
-* `MoneyDisplay` → Muestra el resultado de la conversión
-
-La UI concreta implementa estas interfaces sin conocer la lógica de negocio.
-
----
-
-## Implementación con `mocks`
-
-El paquete `application.mock` proporciona implementaciones simuladas para:
-
-* Carga de divisas
-* Tipos de cambio
-
-Estas implementaciones son ideales para pruebas, demostraciones y desarrollo sin dependencia de servicios externos.
-
----
-
-## Web Service
-
-La clase `WebService` encapsula el acceso al servicio web real que proporciona:
-
-* Lista de divisas
-* Tipos de cambio actualizados
-
-El acceso está desacoplado mediante las interfaces `CurrencyLoader` y `ExchangeRateLoader`.
-
----
-
-## Ejecución
-
-### Modo prueba (Mock)
-
-1. Ejecutar la clase `application.mock.Main`
-2. Se utilizarán datos simulados
-
-### Modo producción (Web Service)
-
-1. Ejecutar la clase `application.sabina.Main`
-2. La aplicación cargará las divisas desde el servicio web
-   
----
-
-## Características principales
-
-* Conversión entre múltiples divisas
-* Carga dinámica de monedas
-* Tipos de cambio desacoplados
-* Interfaz gráfica clara y sencilla
-* Arquitectura limpia y extensible
-* Fácil sustitución de fuentes de datos
-
----
-
-## Principios, técnicas y patrones aplicados
-
-* Clean Code
-* Command Pattern
-* Model–View–Controller
-* Separación de responsabilidades (SRP)
-
+*Este software es un proyecto académico orientado a la práctica de patrones de diseño y arquitectura limpia en Java.*
